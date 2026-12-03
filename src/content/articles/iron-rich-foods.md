@@ -9,7 +9,7 @@ tags:
   - nutrition
   - healthy eating
   - plant-based iron
-draft: true
+draft: false
 image: /images/iron-rich-foods
 ---
 
