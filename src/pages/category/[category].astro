@@ -46,10 +46,10 @@ const articles = (await getCollection('articles', ({ data }) =>
     {articles.length > 0 ? (
       <section class="article-grid">
         {articles.map((article) => (
-          <a class="article-card" href={`/blog/${article.id}/`}>
-            {article.data.image ? (
+<a class="article-card" href={`${import.meta.env.BASE_URL}/${article.id}/`}>           
+ {article.data.image ? (
               <img
-                src={article.data.image}
+                 src={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${article.data.image.replace(/^\/+/, '')}`}
                 alt={article.data.imageAlt || article.data.title}
               />
             ) : (
@@ -91,8 +91,8 @@ const articles = (await getCollection('articles', ({ data }) =>
       <span class="eyebrow">GO BEYOND READING</span>
       <h2>Explore more with Finavit.</h2>
       <p>
-        Discover nutrition tools, a food library, health insights,
-        and an AI health assistant.
+       Explore nutrition tools, browse our food library,
+and discover insights to support your everyday health decisions.
       </p>
       <a href="https://finavit.com/" target="_blank" rel="noopener noreferrer">
         Explore Finavit ↗

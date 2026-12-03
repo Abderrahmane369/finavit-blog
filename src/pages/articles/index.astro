@@ -40,7 +40,7 @@ const categories = ['All', 'Nutrition', 'Vitamins', 'Food', 'Wellness'];
           <a class="article-card" href={`/blog/${article.id}/`}>
             {article.data.image ? (
               <img
-                src={article.data.image}
+               src={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${article.data.image.replace(/^\/+/, '')}`}
                 alt={article.data.imageAlt || article.data.title}
               />
             ) : (

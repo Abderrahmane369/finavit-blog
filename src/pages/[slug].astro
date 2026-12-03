@@ -81,13 +81,12 @@ const structuredData = {
     </header>
 
     {entry.data.image && (
-      <img
-        class="cover-image"
-        src={entry.data.image}
-        alt={entry.data.imageAlt || entry.data.title}
-      />
-    )}
-
+  <img
+    class="cover-image"
+src="/blog/images/vitamin-c-foods.jpg"    
+alt={entry.data.imageAlt || entry.data.title}
+  />
+)}
     <div class="article-content">
       <Content />
     </div>
@@ -170,13 +169,14 @@ const structuredData = {
     color: #b3bcb2;
   }
 
-  .cover-image {
-    display: block;
-    width: 100%;
-    max-height: 430px;
-    object-fit: cover;
-    border-radius: 5px;
-  }
+ .cover-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  border-radius: 5px;
+}
 
   .article-content {
     padding: 45px 0;

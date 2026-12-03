@@ -65,7 +65,7 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
     </div>
 
     <div class="topic-grid">
-      <a class="topic-card nutrition" href="#latest">
+      <a class="topic-card nutrition" href="/blog/category/nutrition/">
         <span class="topic-number">01 / NUTRITION</span>
         <span class="topic-icon">◉</span>
         <h3>Nutrition</h3>
@@ -73,7 +73,7 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
         <span class="topic-arrow">↗</span>
       </a>
 
-      <a class="topic-card vitamins" href="#latest">
+      <a class="topic-card vitamins" href="/blog/category/vitamins/">
         <span class="topic-number">02 / VITAMINS</span>
         <span class="topic-icon">✳</span>
         <h3>Vitamins</h3>
@@ -81,7 +81,7 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
         <span class="topic-arrow">↗</span>
       </a>
 
-      <a class="topic-card food" href="#latest">
+      <a class="topic-card food" href="/blog/category/food/">
         <span class="topic-number">03 / FOOD</span>
         <span class="topic-icon">◌</span>
         <h3>Food & Ingredients</h3>
@@ -89,7 +89,7 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
         <span class="topic-arrow">↗</span>
       </a>
 
-      <a class="topic-card wellness" href="#latest">
+      <a class="topic-card wellness" href="/blog/category/wellness/">
         <span class="topic-number">04 / WELLNESS</span>
         <span class="topic-icon">⌁</span>
         <h3>Wellness</h3>
@@ -117,11 +117,16 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
           href={`${import.meta.env.BASE_URL}/${article.id}/`}
         >
           {article.data.image ? (
-            <img
-              class="article-thumbnail"
-              src={article.data.image}
-              alt={article.data.imageAlt || article.data.title}
-            />
+            
+            
+            
+         <img
+         class="article-thumbnail"
+          src={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${article.data.image.replace(/^\/+/, '')}`}
+          alt={article.data.imageAlt || article.data.title}
+        
+           
+           />
           ) : (
             <div class="article-placeholder">
               <span>✳</span>

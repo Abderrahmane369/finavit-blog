@@ -8,7 +8,7 @@ interface Props {
 }
 
 const {
-  title = 'Finavit Blog — Nutrition, Food & Wellness',
+  title = 'Finavit Journal — Nutrition, Food & Wellness',
   description = 'Evidence-informed guides to nutrition, food, vitamins, and healthier everyday choices.',
   image = '/blog/social-cover.jpg',
   type = 'website',
@@ -25,6 +25,7 @@ const socialImage = new URL(image, Astro.site).href;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
     <!-- Open Graph -->
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content="Finavit Journal" />
@@ -39,7 +40,7 @@ const socialImage = new URL(image, Astro.site).href;
 <meta name="twitter:title" content={pageTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={socialImage} />
-    <link rel="canonical" href={Astro.url.href} />
+<link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#f8f8f4" />
     <title>{pageTitle}</title>

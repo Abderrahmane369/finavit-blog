@@ -1,0 +1,232 @@
+
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('articles', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout
+  title="All Articles | Finavit Journal"
+  description="Explore all Finavit Journal articles covering nutrition, vitamins, food, and everyday wellness."
+>
+  <main class="articles-page">
+    <header class="page-header">
+      <span class="section-label">THE FINAVIT JOURNAL</span>
+      <h1>Explore all articles.</h1>
+      <p>Clear, evidence-informed guides to help you make more informed everyday choices.</p>
+      <span class="article-count">{articles.length} PUBLISHED ARTICLES</span>
+    </header>
+
+    {articles.length > 0 ? (
+      <div class="article-grid">
+        {articles.map((article) => (
+          <a class="article-card" href={`/blog/${article.id}/`}>
+            {article.data.image ? (
+              <img
+                class="article-thumbnail"
+                src={article.data.image}
+                alt={article.data.imageAlt || article.data.title}
+              />
+            ) : (
+              <div class="article-placeholder">
+                <span>✳</span>
+              </div>
+            )}
+
+            <div class="article-card-content">
+              <span class="article-category">{article.data.category}</span>
+              <h2>{article.data.title}</h2>
+              <p>{article.data.description}</p>
+              <div class="article-card-bottom">
+                <time datetime={article.data.pubDate.toISOString()}>
+                  {article.data.pubDate.toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric',
+                  })}
+                </time>
+                <span>Read article ↗</span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="empty-state">
+        <h2>No articles published yet.</h2>
+        <p>Check back soon for new guides.</p>
+      </div>
+    )}
+
+    <div class="back-home">
+      <a href="/blog/">← Back to the journal homepage</a>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .articles-page {
+    width: min(100% - 48px, 1100px);
+    margin: 0 auto;
+    padding: 75px 0 90px;
+  }
+
+  .page-header {
+    max-width: 700px;
+    margin: 0 auto 55px;
+    text-align: center;
+  }
+
+  .section-label {
+    color: #647767;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .page-header h1 {
+    margin: 20px 0 15px;
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 400;
+  }
+
+  .page-header p {
+    color: #778078;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .article-count {
+    display: inline-block;
+    margin-top: 15px;
+    color: #879087;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .article-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .article-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e7e9e1;
+    background: #fdfdf9;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .article-card:hover {
+    transform: translateY(-5px);
+    border-color: #a9bca8;
+  }
+
+  .article-thumbnail,
+  .article-placeholder {
+    display: grid;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    place-items: center;
+    background: #eaf0e7;
+  }
+
+  .article-placeholder span {
+    color: #789578;
+    font-size: 42px;
+  }
+
+  .article-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 22px;
+  }
+
+  .article-category {
+    color: #66846b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+
+  .article-card h2 {
+    margin: 13px 0 10px;
+    font-family: 'DM Serif Display', serif;
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  .article-card-content > p {
+    color: #788178;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .article-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 18px;
+    color: #879087;
+    font-size: 10px;
+  }
+
+  .article-card-bottom span {
+    color: #426d4d;
+    font-weight: 600;
+  }
+
+  .back-home {
+    margin-top: 55px;
+    padding-top: 25px;
+    border-top: 1px solid #e7e9e1;
+    text-align: center;
+  }
+
+  .back-home a {
+    color: #426d4d;
+    font-size: 13px;
+  }
+
+  .empty-state {
+    padding: 60px 20px;
+    border: 1px dashed #d5dbd1;
+    text-align: center;
+  }
+
+  .empty-state h2 {
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+  }
+
+  .empty-state p {
+    color: #879087;
+    font-size: 13px;
+  }
+
+  @media (max-width: 900px) {
+    .article-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .articles-page {
+      padding-top: 50px;
+    }
+
+    .article-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
