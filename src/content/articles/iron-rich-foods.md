@@ -10,6 +10,7 @@ tags:
   - healthy eating
   - plant-based iron
 draft: true
+image: /images/iron-rich-foods
 ---
 
 # 15 Iron-Rich Foods: What to Eat and How to Absorb More
