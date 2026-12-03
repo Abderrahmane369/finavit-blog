@@ -23,6 +23,10 @@ const formattedDate = entry.data.pubDate.toLocaleDateString('en-US', {
   day: 'numeric',
 });
 
+const articleImage = entry.data.image
+  ? `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${entry.data.image.replace(/^\/+/, '')}`
+  : undefined;
+
 const articleUrl = new URL(Astro.url.pathname, Astro.site).href;
 
 const structuredData = {
@@ -45,16 +49,16 @@ const structuredData = {
     '@type': 'WebPage',
     '@id': articleUrl,
   },
-  ...(entry.data.image && {
-    image: new URL(entry.data.image, Astro.site).href,
-  }),
+  ...(articleImage && {
+  image: new URL(articleImage, Astro.site).href,
+}),
 };
 ---
 
 <BaseLayout
   title={`${entry.data.title} | Finavit Journal`}
   description={entry.data.description}
-  image={entry.data.image || '/blog/social-cover.jpg'}
+image={articleImage || '/blog/social-cover.jpg'}
   type="article"
 >
 
@@ -83,7 +87,7 @@ const structuredData = {
     {entry.data.image && (
   <img
     class="cover-image"
-src="/blog/images/vitamin-c-foods.jpg"    
+src={articleImage}
 alt={entry.data.imageAlt || entry.data.title}
   />
 )}

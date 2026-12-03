@@ -16,7 +16,8 @@ const {
 
 const pageTitle = title;
 const canonicalPath = Astro.url.pathname.replace(/\/$/, '') || '/';
-const canonicalURL = new URL(canonicalPath, Astro.site).href;const socialImage = new URL(image, Astro.site).href;
+const canonicalURL = new URL(canonicalPath, Astro.site).href;
+const socialImage = new URL(image, Astro.site).href;
 ---
 
 <!doctype html>
