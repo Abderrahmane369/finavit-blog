@@ -21,7 +21,7 @@ source: |-
       url: "https://www.nfl.com/news/next-woman-up-jamie-meeks-director-of-sports-nutrition-for-the-new-orleans-saints"
     - name: "Minnesota Vikings: Ben Hawkins"
       url: "https://www.vikings.com/team/front-office-roster/benjamin-hawkins"
-image: /images/nfl.jpg
+image: /images/nfl.jpeg
 ---
 
 # What Do NFL Players Eat? Inside the Nutrition, Diet and Recovery of Professional Football Athletes
