@@ -1,17 +1,26 @@
----  
-title: "What Do NFL Players Eat?"  
-description: "Discover how NFL players fuel performance."  
-pubDate: 2026-12-25  
-category: Performance  
-tags:  
-  - NFL  
-  - NFL nutrition  
-  - sports nutrition  
-  - athlete diet  
-  - recovery  
-  - hydration  
-draft: true  
-author: Finavit Editorial Team  
+---
+title: What Do NFL Players Eat?
+description: Discover how NFL players fuel performance.
+pubDate: 2026-12-25T00:00:00.000Z
+category: Performance
+tags:
+  - NFL
+  - NFL nutrition
+  - sports nutrition
+  - athlete diet
+  - recovery
+  - hydration
+draft: false
+author: Finavit Editorial Team
+source: |-
+  - name: "Philadelphia Eagles: Behind the Scenes: What do the Eagles eat at Super Bowl LIX?"
+      url: "https://www.philadelphiaeagles.com/news/behind-the-scenes-what-do-the-eagles-eat-at-super-bowl-lix"
+    - name: "Atlanta Falcons: Fueling the Falcons"
+      url: "https://www.atlantafalcons.com/news/fueling-the-falcons-how-nfl-player-nutrition-next-level"
+    - name: "NFL: Next Woman Up: Jamie Meeks, Director of Sports Nutrition for the New Orleans Saints"
+      url: "https://www.nfl.com/news/next-woman-up-jamie-meeks-director-of-sports-nutrition-for-the-new-orleans-saints"
+    - name: "Minnesota Vikings: Ben Hawkins"
+      url: "https://www.vikings.com/team/front-office-roster/benjamin-hawkins"
 ---
 
 # What Do NFL Players Eat? Inside the Nutrition, Diet and Recovery of Professional Football Athletes
