@@ -5,11 +5,12 @@ import { getCollection } from 'astro:content';
 
 export function getStaticPaths() {
   const categoryNames = {
-    nutrition: 'Nutrition',
-    vitamins: 'Vitamins',
-    food: 'Food',
-    wellness: 'Wellness',
-  };
+  nutrition: 'Nutrition',
+  vitamins: 'Vitamins',
+  food: 'Food',
+  wellness: 'Wellness',
+  performance: 'Performance',
+};
 
   return Object.entries(categoryNames).map(([slug, name]) => ({
     params: { category: slug },

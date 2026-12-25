@@ -9,15 +9,14 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
 ---
 
 <BaseLayout
-  title="Finavit Journal — Nutrition, Food & Wellness"
-  description="Explore practical, evidence-informed guides to nutrition, vitamins, food, and healthier everyday choices."
->
+  title="Finavit Journal — Nutrition, Food, Wellness & Performance"
+description="Explore evidence-informed guides to nutrition, food, vitamins, athletic performance, recovery, and everyday wellness.">
   <section class="hero">
     <div class="hero-content">
       <span class="eyebrow"><span class="dot"></span> THE FINAVIT JOURNAL</span>
       <h1>Understand your food.<br /><span>Understand your health.</span></h1>
       <p>
-        Straightforward guides to nutrition, vitamins, food, and wellness.
+        Straightforward guides to nutrition, vitamins, food, wellness, and human performance. Reliable information to help you make more informed everyday choices.
         Reliable information to help you make more informed everyday choices.
       </p>
       <a class="hero-button" href="#explore">
@@ -61,7 +60,7 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
         <span class="section-label">EXPLORE THE JOURNAL</span>
         <h2>Find what interests you.</h2>
       </div>
-      <span class="heading-number">01 — 04</span>
+      <span class="heading-number">01 — 05</span>
     </div>
 
     <div class="topic-grid">
@@ -96,10 +95,18 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
         <p>Learn about everyday habits that contribute to overall well-being.</p>
         <span class="topic-arrow">↗</span>
       </a>
-    </div>
+  
+      <a class="topic-card performance" href="/blog/category/performance/">
+  <span class="topic-number">05 / PERFORMANCE</span>
+  <span class="topic-icon">↗</span>
+  <h3>Performance</h3>
+  <p>Explore sports nutrition, strength, recovery, sleep, and the science of human performance.</p>
+  <span class="topic-arrow">↗</span>
+</a>
+  
+  </div>
   </section>
 
-  
 <section class="latest" id="latest">
   <div class="section-heading">
     <div>
@@ -155,7 +162,7 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
     <div class="empty-state">
       <span class="empty-icon">✳</span>
       <h3>Good reads are on the way.</h3>
-      <p>We're preparing our first collection of nutrition and food guides.</p>
+      <p>We're preparing more guides on nutrition, wellness, and human performance.</p>
     </div>
   )}
 </section>
@@ -406,11 +413,11 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
     font-weight: 600;
   }
 
-  .topic-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-  }
+ .topic-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 15px;
+}
 
   .topic-card {
     position: relative;
@@ -466,6 +473,7 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
   .vitamins { background: #f5f1e8; }
   .food { background: #eef2ef; }
   .wellness { background: #f2f0eb; }
+.performance { background: #eaf0e7; }
 
   .latest {
     padding-top: 45px;

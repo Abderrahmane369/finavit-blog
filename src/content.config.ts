@@ -17,6 +17,7 @@ const articles = defineCollection({
       'Vitamins',
       'Food',
       'Wellness',
+      'Performance',
     ]),
     tags: z.array(z.string()).default([]),
     image: z.string().optional(),
